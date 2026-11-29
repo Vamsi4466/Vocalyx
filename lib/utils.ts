@@ -10,7 +10,6 @@ export function cn(...inputs: ClassValue[]) {
 export const parseStringify = (value: unknown) =>
   JSON.parse(JSON.stringify(value));
 
-// // Serialize Mongoose documents to plain JSON objects (strips ObjectId, Date, etc.)
 export const serializeData = <T>(data: T): T => JSON.parse(JSON.stringify(data));
 
 // Auto generate slug
@@ -33,7 +32,7 @@ export function generateSlug(text: string): string {
 export const splitIntoSegments = (
     text: string,
     segmentSize: number = 500, // Maximum words per segment
-    // overlapSize: number = 50, // Words to overlap between segments for context
+    overlapSize: number = 50, // Words to overlap between segments for context
 ): TextSegment[] => {
   // Validate parameters to prevent infinite loops
   if (segmentSize <= 0) {
@@ -59,8 +58,8 @@ export const splitIntoSegments = (
 
     segmentIndex++;
 
-    // if (endIndex >= words.length) break;
-    // startIndex = endIndex - overlapSize;
+    if (endIndex >= words.length) break;
+    startIndex = endIndex - overlapSize;
   }
 
   return segments;

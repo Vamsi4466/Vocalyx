@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import { Mic } from 'lucide-react';
 import { Messages } from '@/types';
 
@@ -11,7 +11,7 @@ interface TranscriptProps {
   currentUserMessage: string;
 }
 
-const Transcript = ({ messages, currentMessage, currentUserMessage }: TranscriptProps) => {
+const Transcript = memo(({ messages, currentMessage, currentUserMessage }: TranscriptProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -81,6 +81,6 @@ const Transcript = ({ messages, currentMessage, currentUserMessage }: Transcript
       )}
     </div>
   );
-};
+});
 
 export default Transcript;

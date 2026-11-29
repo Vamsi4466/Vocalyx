@@ -5,9 +5,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <div>
-      {/* <Navbar /> */}
       {children}
-      {/* <Toaster /> */}
     </div>
   );
 };

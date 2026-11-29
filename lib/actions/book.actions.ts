@@ -7,6 +7,11 @@ import { createAdminClient, createSessionClient } from "../appwrite";
 import { appwriteConfig } from "../appwrite/config";
 import { constructFileUrl, convertFileSize, serializeData } from "../utils";
 import { ID, Models, Query } from "node-appwrite";
+import { PDFDocument } from "pdf-lib";
+import slugify from "slugify";
+import { revalidatePath } from "next/cache";
+import { getCurrentUser } from "./user.actions";
+import { STOP_WORDS } from "../constants";
 
 /* ---------------- Check if Book Exists ---------------- */
 
@@ -29,17 +34,6 @@ export const checkBookExists = async (userId: string, title: string) => {
 };
 
 /* ---------------- Create Book ---------------- */
-
-// 'use server';
-
-// import { ID, InputFile } from "node-appwrite";
-// import { createAdminClient } from "@/lib/appwrite-server";
-// import { appwriteConfig } from "@/lib/appwrite-config";
-
-import { PDFDocument } from "pdf-lib";
-import slugify from "slugify";
-import { revalidatePath } from "next/cache";
-import { getCurrentUser } from "./user.actions";
 
 export const createBook = async ({
   userId,
@@ -266,7 +260,7 @@ export const getBooks = async ({ title }: GetBooksProps) => {
     if (!currentUser) throw new Error("User not found");
 
     const queries = [
-      // Query.equal("$id", currentUser.$id),   // Only books of current user
+      Query.equal("userId", currentUser.$id),   // Only books of current user
       Query.search("title", title),              // Full-text search on title
       Query.orderDesc("$updatedAt"),             // Most recent first
     ];
@@ -301,11 +295,18 @@ export const searchBookSegments = async (
   try {
     const { databases } = await createAdminClient();
 
+    const keywords = query
+      .toLowerCase()
+      .replace(/[^\w\s]/g, "")
+      .split(/\s+/)
+      .filter((word) => word.length > 2 && !STOP_WORDS.has(word));
+
+    const cleanQuery = keywords.length > 0 ? keywords.join(" ") : query;
+
     console.log(`Searching: "${query}" in book ${bookId}`);
 
     let segments: any[] = [];
 
-    // Primary: Appwrite full-text search on text field
     try {
       const response = await databases.listDocuments(
         appwriteConfig.databaseId,
@@ -321,36 +322,6 @@ export const searchBookSegments = async (
     } catch {
       segments = [];
     }
-
-    // Fallback: keyword-by-keyword search if primary returns nothing
-    if (segments.length === 0) {
-      const keywords = query
-        .split(/\s+/)
-        .filter((k) => k.length > 2);
-
-      for (const keyword of keywords) {
-        try {
-          const response = await databases.listDocuments(
-            appwriteConfig.databaseId,
-            appwriteConfig.segmentsCollectionId,
-            [
-              Query.equal("bookId", bookId),
-              Query.search("text", keyword),
-              Query.limit(limit),
-              Query.orderAsc("segmentIndex"),
-            ]
-          );
-
-          if (response.documents.length > 0) {
-            segments = response.documents;
-            break; // Stop at first keyword that returns results
-          }
-        } catch {
-          continue;
-        }
-      }
-    }
-
     console.log(`Search complete. Found ${segments.length} results`);
 
     return {

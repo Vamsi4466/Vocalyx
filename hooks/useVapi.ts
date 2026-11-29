@@ -110,8 +110,8 @@ export function useVapi(book: IBook) {
         if (message.role === 'user') setCurrentUserMessage('');
 
         setMessages((prev) => {
-          const exists = prev.some(m => m.role === message.role && m.content === message.transcript);
-          if (exists) return prev;
+          // const exists = prev.some(m => m.role === message.role && m.content === message.transcript);
+          // if (exists) return prev;
           return [...prev, { role: message.role, content: message.transcript }];
         });
 
@@ -142,7 +142,7 @@ export function useVapi(book: IBook) {
       vapi.off('speech-end', onSpeechEnd);
       vapi.off('message', onMessage);
       vapi.off('error', onError);
-
+      getVapi().stop();
       if (timerRef.current) clearInterval(timerRef.current);
     };
   }, []); // <- empty dependency ensures timer updates correctly
