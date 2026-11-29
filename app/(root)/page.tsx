@@ -8,6 +8,8 @@ import { getCurrentUser, isDemoUser } from '@/lib/actions/user.actions';
 import React from 'react';
 import { redirect } from 'next/navigation';
 
+export const dynamic = "force-dynamic";
+
 const page = async ({ searchParams }: { searchParams: Promise<{ query?: string }> }) => {
   const currentUser = await getCurrentUser();
 
@@ -17,6 +19,7 @@ const page = async ({ searchParams }: { searchParams: Promise<{ query?: string }
 
   const demo = await isDemoUser(currentUser);
   const books = await getUserBooks(currentUser.$id);
+
 
   return (
     <div>
