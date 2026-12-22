@@ -6,31 +6,35 @@ import { usePathname } from 'next/navigation';
 import Image from "next/image";
 import React, { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils';
+import { Show, SignedIn, SignedOut, SignInButton, UserButton, useUser } from '@clerk/nextjs';
 
 const navItems = [
     { label: "Library", href: "/" },
     { label: "Add new", href: "/books/new" },
+    { label: "Pricing", href: "/subscriptions" },
 ]
 
 const Navbar = () => {
+    // const pathName = usePathname();
+    // const [currentUser, setCurrentUser] = useState<any>(null);
+    // const [isDemo, setIsDemo] = useState(false);
+
+    // useEffect(() => {
+    //     const fetchUser = async () => {
+    //         const user = await getCurrentUser();
+    //         setCurrentUser(user); // no redirect — a session (real or demo) always exists on any real page
+
+    //         if (user) {
+    //             const demoStatus = await isDemoUser(user);
+    //             setIsDemo(demoStatus);
+    //         }
+    //     };
+    //     fetchUser();
+    // }, []);
+
+    // if (!currentUser) return null;
     const pathName = usePathname();
-    const [currentUser, setCurrentUser] = useState<any>(null);
-    const [isDemo, setIsDemo] = useState(false);
-
-    useEffect(() => {
-        const fetchUser = async () => {
-            const user = await getCurrentUser();
-            setCurrentUser(user); // no redirect — a session (real or demo) always exists on any real page
-
-            if (user) {
-                const demoStatus = await isDemoUser(user);
-                setIsDemo(demoStatus);
-            }
-        };
-        fetchUser();
-    }, []);
-
-    if (!currentUser) return null;
+    const { user } = useUser();
 
     return (
         <header className='w-full fixed z-50 bg-[var(--bg-primary)]'>
@@ -57,7 +61,7 @@ const Navbar = () => {
                         )
                     })}
 
-                    <div className='flex gap-7.5 items-center'>
+                    {/* <div className='flex gap-7.5 items-center'>
                         {isDemo ? (
                             <Link href="/sign-in" className="nav-btn">
                                 Sign Up
@@ -70,6 +74,26 @@ const Navbar = () => {
                                 Log Out
                             </button>
                         )}
+                    </div> */}
+
+                    <div className="flex gap-7.5 items-center">
+                        <Show when="signed-out">
+                            <SignInButton mode="modal" />
+                        </Show>
+                            
+                        
+                        <Show when="signed-in">
+                            <div className="nav-user-link">
+                                <UserButton />
+                                {user?.firstName && (
+                                    <Link href="/" className="nav-user-name">
+                                        {user.firstName}
+                                    </Link>
+                                )}
+                            </div>
+                        </Show>
+                            
+                        
                     </div>
                 </nav>
             </div>

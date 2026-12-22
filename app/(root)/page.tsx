@@ -7,25 +7,28 @@ import { getUserBooks } from '@/lib/actions/book.actions';
 import { getCurrentUser, isDemoUser } from '@/lib/actions/user.actions';
 import React from 'react';
 import { redirect } from 'next/navigation';
+import { useUser } from '@clerk/nextjs';
+import { currentUser } from '@clerk/nextjs/server';
 
-export const dynamic = "force-dynamic";
+// export const dynamic = "force-dynamic";
 
 const page = async ({ searchParams }: { searchParams: Promise<{ query?: string }> }) => {
-  const currentUser = await getCurrentUser();
+  // const currentUser = await getCurrentUser();
+  const user = await currentUser();
 
-  if (!currentUser) {
+  if (!user) {
     return redirect("/sign-in");
   }
 
-  const demo = await isDemoUser(currentUser);
-  const books = await getUserBooks(currentUser.$id);
+  // const demo = await isDemoUser(currentUser);
+  // const books = await getUserBooks(currentUser.$id);
 
 
   return (
     <div>
       <Navbar />
-      <main className='wrapper container'>
-        {demo && <DemoBanner />}
+      {/* <main className='wrapper container'>
+        {<DemoBanner />}
 
         <HeroSection />
 
@@ -39,7 +42,7 @@ const page = async ({ searchParams }: { searchParams: Promise<{ query?: string }
             <BookCard key={book.$id} book={book} />
           ))}
         </div>
-      </main>
+      </main> */}
     </div>
   );
 };

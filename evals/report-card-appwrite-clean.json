@@ -1,0 +1,9 @@
+{
+  "pipeline": "Vocalyx searchBookSegments (cleanQuery)",
+  "database": "Appwrite (Query.search + orderAsc)",
+  "totalQuestions": 20,
+  "librarianRecallScore": "45%",
+  "emptySearchRate": "0%",
+  "strictAccuracyScore": "40%",
+  "voiceConcisenessScore": "100%"
+}

@@ -99,6 +99,7 @@ export const createBook = async ({
       title,
       slug,
       author,
+      
       persona,
       fileURL: pdfUrl,
       coverURL: coverUrl,
@@ -313,7 +314,7 @@ export const searchBookSegments = async (
         appwriteConfig.segmentsCollectionId,
         [
           Query.equal("bookId", bookId),
-          Query.search("text", query),
+          Query.search("text", cleanQuery),
           Query.limit(limit),
           Query.orderAsc("segmentIndex"),
         ]

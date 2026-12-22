@@ -1,0 +1,9 @@
+{
+  "pipeline": "Vocalyx RAG (Voice Prompt)",
+  "database": "Appwrite (Query.search)",
+  "totalQuestions": 20,
+  "librarianRecallScore": "50%",
+  "emptySearchRate": "0%",
+  "strictAccuracyScore": "50%",
+  "voiceConcisenessScore": "100%"
+}
