@@ -20,7 +20,6 @@ function getCallContext(body: any) {
   const vars = call?.assistantOverrides?.variableValues ?? {};
   const meta = call?.metadata ?? {};
   return {
-    userId: (vars.userId ?? meta.userId) as string | undefined,
     bookId: (vars.bookId ?? meta.bookId) as string | undefined,
   };
 }
@@ -34,7 +33,6 @@ async function processBookSearch(
   const bookIdStr = String(ctx.bookId ?? argBookId ?? '');
   const queryStr = String(query ?? '').trim();
 
-  if (!ctx.userId) return { result: 'Unauthorized call' };
   if (!bookIdStr || bookIdStr === 'null' || bookIdStr === 'undefined' || !queryStr) {
     return { result: 'Missing bookId or query' };
   }
