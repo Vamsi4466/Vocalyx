@@ -4,7 +4,7 @@ import Navbar from '@/components/Navbar';
 import Search from '@/components/Search';
 import DemoBanner from '@/components/DemoBanner';
 import { getUserBooks } from '@/lib/actions/book.actions';
-import { getCurrentUser, isDemoUser } from '@/lib/actions/user.actions';
+// import { getCurrentUser, isDemoUser } from '@/lib/actions/user.actions';
 import React from 'react';
 import { redirect } from 'next/navigation';
 import { useUser } from '@clerk/nextjs';
@@ -21,14 +21,14 @@ const page = async ({ searchParams }: { searchParams: Promise<{ query?: string }
   }
 
   // const demo = await isDemoUser(currentUser);
-  // const books = await getUserBooks(currentUser.$id);
+  const books = await getUserBooks();
 
 
   return (
     <div>
       <Navbar />
-      {/* <main className='wrapper container'>
-        {<DemoBanner />}
+      <main className='wrapper container'>
+        {/* {<DemoBanner />} */}
 
         <HeroSection />
 
@@ -42,7 +42,7 @@ const page = async ({ searchParams }: { searchParams: Promise<{ query?: string }
             <BookCard key={book.$id} book={book} />
           ))}
         </div>
-      </main> */}
+      </main>
     </div>
   );
 };

@@ -14,13 +14,19 @@ const BookCard = ({ book }: BookCardProps) => {
       {/* Book Cover */}
       <div className="overflow-hidden rounded-lg shadow-lg relative">
         <Link href={`/books/${book.slug}`} className="block">
+          {book.coverURL ? (
           <Image
-            src={book.coverURL}
+            src={book.coverPath}
             alt={book.title}
             width={160}
             height={220}
             className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
           />
+          ) : (
+            <div className="w-full aspect-[160/220] bg-gray-200 flex items-center justify-center text-xs text-gray-500 p-2 text-center">
+              {book.title}
+            </div>
+          )}
         </Link>
 
         {/* Action Dropdown (top-right corner) */}
@@ -42,7 +48,7 @@ const BookCard = ({ book }: BookCardProps) => {
           <div className="flex justify-center gap-2 text-[10px] text-light-300 mt-0.5">
             <span>{convertFileSize(book.fileSize)}</span>
             <span>•</span>
-            <FormattedDateTime date={book.$updatedAt} className="text-light-300" />
+            <FormattedDateTime date={book.updatedAt} className="text-light-300" />
           </div>
         </Link>
       </div>

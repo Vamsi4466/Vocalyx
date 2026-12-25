@@ -149,11 +149,11 @@ export const VAPI_DASHBOARD_CONFIG = {
     fillerInjectionEnabled: false,
 };
 
-// export const STOP_WORDS = new Set([
-//   "a", "an", "the", "is", "are", "was", "were", "what", "where", "when", 
-//   "why", "how", "who", "which", "in", "on", "at", "to", "for", "with", 
-//   "about", "does", "do", "did", "can", "could", "would", "should", "say", "tell"
-// ]);
+export const STOP_WORDS = new Set([
+  "a", "an", "the", "is", "are", "was", "were", "what", "where", "when", 
+  "why", "how", "who", "which", "in", "on", "at", "to", "for", "with", 
+  "about", "does", "do", "did", "can", "could", "would", "should", "say", "tell"
+]);
 
 // export const REAL_SESSION_COOKIE = "appwrite-session";
 // export const DEMO_SESSION_COOKIE = "appwrite-demo-session";

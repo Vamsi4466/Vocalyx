@@ -5,21 +5,22 @@ import { ArrowLeft, MicOff, Mic } from "lucide-react";
 
 import { getBookBySlug } from "@/lib/actions/book.actions";
 import VapiControls from "@/components/VapiControls";
-import { getCurrentUser } from "@/lib/actions/user.actions";
+import { currentUser } from "@clerk/nextjs/server";
+
 
 export default async function BookDetailsPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const user = await getCurrentUser();
+  const user = await currentUser();
 
   if (!user) {
     redirect("/sign-in");
   }
 
   const { slug } = await params;
-  const result = await getBookBySlug(slug, user.id);
+  const result = await getBookBySlug(slug);
 
   if (!result.success || !result.data) {
     redirect("/");

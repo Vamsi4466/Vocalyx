@@ -1,6 +1,6 @@
 'use client';
 
-import { getCurrentUser, signOutUser, isDemoUser } from '@/lib/actions/user.actions';
+// import { getCurrentUser, signOutUser, isDemoUser } from '@/lib/actions/user.actions';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Image from "next/image";

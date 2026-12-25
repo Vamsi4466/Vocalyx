@@ -2,12 +2,12 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Vapi from '@vapi-ai/web';
+import { useUser } from '@clerk/nextjs';
 
 import { ASSISTANT_ID, DEFAULT_VOICE, VOICE_SETTINGS } from '@/lib/constants';
 import { getVoice } from '@/lib/utils';
 import { IBook, Messages } from '@/types';
 import { startVoiceSession, endVoiceSession } from '@/lib/actions/session.actions';
-import { getCurrentUser } from '@/lib/actions/user.actions';
 
 export function useLatestRef<T>(value: T) {
   const ref = useRef(value);
@@ -30,7 +30,8 @@ function getVapi() {
 export type CallStatus = 'idle' | 'connecting' | 'starting' | 'listening' | 'thinking' | 'speaking';
 
 export function useVapi(book: IBook) {
-  const [user, setUser] = useState<any>(null);
+  const { user: clerkUser } = useUser();
+  const userId = clerkUser?.id;
 
   const [status, setStatus] = useState<CallStatus>('idle');
   const [messages, setMessages] = useState<Messages[]>([]);
@@ -46,16 +47,6 @@ export function useVapi(book: IBook) {
 
   const durationRef = useLatestRef(duration);
   const voice = book.persona || DEFAULT_VOICE;
-
-  useEffect(() => {
-    const loadUser = async () => {
-      try {
-        const currentUser = await getCurrentUser();
-        setUser(currentUser);
-      } catch (err) { console.error('Failed to load user', err); }
-    };
-    loadUser();
-  }, []);
 
   // -----------------------
   // VAPI EVENT LISTENERS
@@ -110,8 +101,6 @@ export function useVapi(book: IBook) {
         if (message.role === 'user') setCurrentUserMessage('');
 
         setMessages((prev) => {
-          // const exists = prev.some(m => m.role === message.role && m.content === message.transcript);
-          // if (exists) return prev;
           return [...prev, { role: message.role, content: message.transcript }];
         });
 
@@ -151,11 +140,11 @@ export function useVapi(book: IBook) {
   // START / STOP
   // -----------------------
   const start = useCallback(async () => {
-    if (!user?.$id) { setLimitError('Please sign in to start a voice session.'); return; }
+    if (!userId) { setLimitError('Please sign in to start a voice session.'); return; }
     setLimitError(null); setStatus('connecting');
 
     try {
-      const result = await startVoiceSession(user.$id, book.$id);
+      const result = await startVoiceSession(userId, book.$id);
       if (!result.success) { setLimitError(result.error || 'Session limit reached.'); setStatus('idle'); return; }
       sessionIdRef.current = result.sessionId || null;
 
@@ -163,7 +152,7 @@ export function useVapi(book: IBook) {
 
       await getVapi().start(ASSISTANT_ID, {
         firstMessage,
-        variableValues: { title: book.title, author: book.author, bookId: book.$id },
+        variableValues: { title: book.title, author: book.author, bookId: book.$id, userId },
         voice: {
           provider: '11labs' as const,
           voiceId: getVoice(voice).id,
@@ -175,7 +164,7 @@ export function useVapi(book: IBook) {
         },
       });
     } catch (err) { console.error('Failed to start call:', err); setStatus('idle'); setLimitError('Failed to start voice session.'); }
-  }, [book, user, voice]);
+  }, [book, userId, voice]);
 
   const stop = useCallback(() => { isStoppingRef.current = true; getVapi().stop(); }, []);
   const clearError = useCallback(() => setLimitError(null), []);

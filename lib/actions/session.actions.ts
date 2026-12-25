@@ -1,42 +1,42 @@
 "use server";
 
+import { auth } from "@clerk/nextjs/server";
+
 import { EndSessionResult, StartSessionResult } from "@/types";
-import { createAdminClient } from "../appwrite";
-import { appwriteConfig } from "../appwrite/config";
-import { ID } from "node-appwrite";
+import { db } from "../db";
 
 export const startVoiceSession = async (
   userId: string,
   bookId: string
 ): Promise<StartSessionResult> => {
   try {
-    const { databases } = await createAdminClient();
+    // Never trust a client-sent userId: it must match the Clerk session
+    const { userId: authId } = await auth();
+    if (!authId || authId !== userId) throw new Error("Unauthorized");
 
-    const startedAt = new Date().toISOString();
+    // The book must belong to this user
+    const book = await db.document.findFirst({
+      where: { id: bookId, userId: authId },
+      select: { id: true },
+    });
+    if (!book) throw new Error("Book not found");
 
-    const session = await databases.createDocument(
-      appwriteConfig.databaseId,
-      appwriteConfig.sessionsCollectionId,
-      ID.unique(),
-      {
-        userId,
-        bookId,
-        startedAt,
-        endedAt: null,
+    const session = await db.voiceSession.create({
+      data: {
+        userId: authId,
+        documentId: book.id,
+        startedAt: new Date(),
         durationSeconds: 0,
-      }
-    );
+      },
+    });
 
-    return {
-      success: true,
-      sessionId: session.$id,
-    };
+    return { success: true, sessionId: session.id };
   } catch (error) {
-    console.error('Error starting voice session', error);
+    console.error("Error starting voice session", error);
 
     return {
       success: false,
-      error: 'Failed to start voice session. Please try again later.',
+      error: "Failed to start voice session. Please try again later.",
     };
   }
 };
@@ -46,40 +46,31 @@ export const endVoiceSession = async (
   durationSeconds: number,
 ): Promise<EndSessionResult> => {
   try {
-    const { databases } = await createAdminClient();
+    const { userId } = await auth();
+    if (!userId) throw new Error("Unauthorized");
 
-    // Get existing session
-    const session = await databases.getDocument(
-      appwriteConfig.databaseId,
-      appwriteConfig.sessionsCollectionId,
-      sessionId
-    );
+    const session = await db.voiceSession.findFirst({
+      where: { id: sessionId, userId },
+    });
+    if (!session) throw new Error("Session not found");
 
-    const startedAt = new Date(session.startedAt);
     const endedAt = new Date();
-
-    // Calculate duration in seconds
-    const durationSeconds = Math.floor(
-      (endedAt.getTime() - startedAt.getTime()) / 1000
+    const elapsed = Math.floor(
+      (endedAt.getTime() - session.startedAt.getTime()) / 1000
     );
 
-    await databases.updateDocument(
-      appwriteConfig.databaseId,
-      appwriteConfig.sessionsCollectionId,
-      sessionId,
-      {
-        endedAt: endedAt.toISOString(),
-        durationSeconds,
-      }
-    );
+    await db.voiceSession.update({
+      where: { id: session.id },
+      data: { endedAt, durationSeconds: elapsed },
+    });
 
     return { success: true };
   } catch (error) {
-    console.error('Error ending voice session', error);
+    console.error("Error ending voice session", error);
 
     return {
       success: false,
-      error: 'Failed to end voice session. Please try again later.',
+      error: "Failed to end voice session. Please try again later.",
     };
   }
 };

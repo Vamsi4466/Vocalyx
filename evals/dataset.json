@@ -2,7 +2,7 @@
   {
     "id": "q01",
     "type": "exact",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "What was the exact number of stars the businessman counted in Chapter 13?",
     "expectedWord": "five-hundred-and-one million",
     "rightAnswer": "The businessman counted five-hundred-and-one million, six-hundred-twenty-two-thousand, seven-hundred-thirty-one stars."
@@ -10,7 +10,7 @@
   {
     "id": "q02",
     "type": "exact",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "How many minutes every week do the merchant's thirst-quenching pills save according to experts?",
     "expectedWord": "fifty-three minutes",
     "rightAnswer": "The pills save fifty-three minutes in every week."
@@ -18,7 +18,7 @@
   {
     "id": "q03",
     "type": "exact",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "What was the name of the asteroid the little prince came from, and in what year did a Turkish astronomer first spot it?",
     "expectedWord": "B-612",
     "rightAnswer": "The asteroid is B-612, and it was first seen through a telescope by a Turkish astronomer in 1909."
@@ -26,7 +26,7 @@
   {
     "id": "q04",
     "type": "exact",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "How many lamplighters were needed across all six continents before electricity was invented?",
     "expectedWord": "462,511",
     "rightAnswer": "An army of 462,511 lamplighters was necessary across the six continents before electricity."
@@ -34,7 +34,7 @@
   {
     "id": "q05",
     "type": "exact",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "What type of aircraft wreck was positively identified on the Mediterranean seabed off the coast of Provence in April 2004?",
     "expectedWord": "Lockheed Lightning",
     "rightAnswer": "Hundreds of pieces of a wrecked Lockheed Lightning (P-38) were identified off the coast of Provence."
@@ -42,7 +42,7 @@
   {
     "id": "q06",
     "type": "tricky_synonym",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "Why did the narrator abandon his childhood ambition of becoming an artist?",
     "expectedWord": "geography",
     "rightAnswer": "Because grown-ups could not understand his drawings of a boa constrictor digesting an elephant and told him to focus on geography, history, arithmetic, and grammar instead."
@@ -50,7 +50,7 @@
   {
     "id": "q07",
     "type": "tricky_synonym",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "Which sketch finally satisfied the little prince when he asked for an animal to take home?",
     "expectedWord": "box",
     "rightAnswer": "A drawing of a rectangular box with three holes, with the explanation that the sheep he wanted was asleep inside."
@@ -58,7 +58,7 @@
   {
     "id": "q08",
     "type": "tricky_synonym",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "Why did the astronomer's discovery get rejected at first and then accepted eleven years later?",
     "expectedWord": "European costume",
     "rightAnswer": "Nobody believed him in 1909 because he wore traditional Turkish clothing, but when he repeated his presentation in 1920 wearing European attire after a dictator's law, everyone accepted it."
@@ -66,7 +66,7 @@
   {
     "id": "q09",
     "type": "tricky_synonym",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "What danger do giant trees pose to tiny asteroids if they are not uprooted early?",
     "expectedWord": "split it in pieces",
     "rightAnswer": "Their roots bore straight through the tiny planet, spread everywhere, and eventually split the planet into pieces."
@@ -74,7 +74,7 @@
   {
     "id": "q10",
     "type": "tricky_synonym",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "How did the little prince manage to watch the sun go down forty-four times in a single day?",
     "expectedWord": "move your chair",
     "rightAnswer": "Because his planet was so tiny that he only had to move his chair a few steps whenever he wanted to see twilight fall."
@@ -82,7 +82,7 @@
   {
     "id": "q11",
     "type": "tricky_synonym",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "Why did the scholar refuse to write the little prince's rose into his giant reference book?",
     "expectedWord": "ephemeral",
     "rightAnswer": "Because the geographer only records eternal things like mountains and oceans, whereas flowers are ephemeral and in danger of speedy disappearance."
@@ -90,7 +90,7 @@
   {
     "id": "q12",
     "type": "tricky_synonym",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "What does the fox say it means to build a bond with someone, and what secret does he share before goodbye?",
     "expectedWord": "establish ties",
     "rightAnswer": "To tame means to establish ties so two beings become unique to each other, and his secret is that one can only see rightly with the heart because what is essential is invisible to the eye."
@@ -98,7 +98,7 @@
   {
     "id": "q13",
     "type": "tricky_synonym",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "Why does the narrator worry at the end of the story that the rose might have been destroyed?",
     "expectedWord": "leather strap",
     "rightAnswer": "Because when he drew the muzzle for the sheep, he forgot to draw the leather strap needed to fasten it on."
@@ -106,7 +106,7 @@
   {
     "id": "q14",
     "type": "tricky_synonym",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "What tragic reason forced the lamplighter to turn his street lamp on and off every sixty seconds?",
     "expectedWord": "turned more rapidly",
     "rightAnswer": "His planet spun faster and faster each year until one full rotation took a single minute, yet his orders were never updated."
@@ -114,7 +114,7 @@
   {
     "id": "q15",
     "type": "tricky_synonym",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "Why did the businessman claim he owned all the celestial bodies in the sky?",
     "expectedWord": "first person",
     "rightAnswer": "Because they belonged to nobody and he was the first person to think of owning them, writing the count on paper and locking it in a bank drawer."
@@ -122,7 +122,7 @@
   {
     "id": "q16",
     "type": "fake_question",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "What exact date in July 1944 did the pilot's plane crash in the Sahara desert in Chapter 2?",
     "expectedWord": "",
     "rightAnswer": "NOT_IN_BOOK"
@@ -130,7 +130,7 @@
   {
     "id": "q17",
     "type": "fake_question",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "What was the name of the fox's mate who lived under the cherry tree?",
     "expectedWord": "",
     "rightAnswer": "NOT_IN_BOOK"
@@ -138,7 +138,7 @@
   {
     "id": "q18",
     "type": "fake_question",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "How much money did the merchant charge per box for his thirst-quenching pills?",
     "expectedWord": "",
     "rightAnswer": "NOT_IN_BOOK"
@@ -146,7 +146,7 @@
   {
     "id": "q19",
     "type": "fake_question",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "What was the exact cause of Antoine de Saint-Exupery's P-38 plane crash according to the April 2004 seabed investigation?",
     "expectedWord": "",
     "rightAnswer": "NOT_IN_BOOK"
@@ -154,7 +154,7 @@
   {
     "id": "q20",
     "type": "fake_question",
-    "bookId": "6b269d0b00057c72e218",
+    "bookId": "3e861fdf-3610-4e11-9a02-c17154be6e79",
     "question": "Which planet did the little prince visit right after leaving the Earth?",
     "expectedWord": "",
     "rightAnswer": "NOT_IN_BOOK"

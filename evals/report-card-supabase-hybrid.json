@@ -1,0 +1,13 @@
+{
+  "pipeline": "Vocalyx searchBookSegments (hybrid: pgvector + full-text, RRF)",
+  "database": "Supabase Postgres (pgvector + tsvector)",
+  "embeddingModel": "gemini-embedding-001 (1536 dims)",
+  "totalQuestions": 20,
+  "librarianRecallScore": "85%",
+  "emptySearchRate": "0%",
+  "strictAccuracyScore": "85%",
+  "voiceConcisenessScore": "100%",
+  "searchErrors": 0,
+  "retrievalLatencyP50Ms": 2897,
+  "retrievalLatencyP95Ms": 5544
+}

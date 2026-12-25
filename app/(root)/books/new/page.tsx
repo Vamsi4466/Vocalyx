@@ -1,41 +1,28 @@
-"use client";
-
 import Navbar from '@/components/Navbar';
 import UploadForm from '@/components/UploadForm';
-import { getCurrentUser } from '@/lib/actions/user.actions';
-import { useRouter } from 'next/navigation';
-import React, { useEffect, useState } from 'react'
+import { auth } from '@clerk/nextjs/server';
+import { redirect } from 'next/navigation';
+import React from 'react';
 
-const page = () => {
-  const [currentUser, setCurrentUser] = useState<any>(null);
-      const router = useRouter();
-  
-    useEffect(() => {
-      const fetchCurrentUser = async () => {
-        const user = await getCurrentUser();
-        if (!user) {
-          router.push("/sign-in");
-        } else {
-          setCurrentUser(user);
-        }
-      };
-      fetchCurrentUser();
-    }, [router]);
-  
-    if (!currentUser) return null;
+const page = async () => {
+  const { userId } = await auth();
+  if (!userId) redirect('/sign-in');
+
   return (
     <div>
       <Navbar />
       <main className='new-book'>
         <section className='flex flex-col gap-5 text-center'>
-            <h1 className='page-title-xl'>Add a new book</h1>
-            <p className='subtitle'>Upload a PDF to generate your interactive reading experience</p>
+          <h1 className='page-title-xl'>Add a new book</h1>
+          <p className='subtitle'>
+            Upload a PDF to generate your interactive reading experience
+          </p>
         </section>
 
         <UploadForm />
-    </main>
+      </main>
     </div>
-  )
-}
+  );
+};
 
 export default page;
