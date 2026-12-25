@@ -27,6 +27,7 @@ export default async function BookDetailsPage({
   }
 
   const book = result.data;
+  console.log(book);
 
   return (
     <div className="book-page-container">

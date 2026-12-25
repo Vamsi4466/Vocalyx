@@ -8,7 +8,7 @@ import { useEffect } from "react";
 import Transcript from "./Transcript";
 import { toast } from "sonner";
 
-const VapiControls = ({ book }: { book: IBook }) => {
+const VapiControls = ({ book }: { book: any }) => {
   const {
     status,
     isActive,

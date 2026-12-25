@@ -29,7 +29,7 @@ function getVapi() {
 
 export type CallStatus = 'idle' | 'connecting' | 'starting' | 'listening' | 'thinking' | 'speaking';
 
-export function useVapi(book: IBook) {
+export function useVapi(book: any) {
   const { user: clerkUser } = useUser();
   const userId = clerkUser?.id;
 
@@ -144,7 +144,7 @@ export function useVapi(book: IBook) {
     setLimitError(null); setStatus('connecting');
 
     try {
-      const result = await startVoiceSession(userId, book.$id);
+      const result = await startVoiceSession(userId, book.id);
       if (!result.success) { setLimitError(result.error || 'Session limit reached.'); setStatus('idle'); return; }
       sessionIdRef.current = result.sessionId || null;
 
@@ -152,7 +152,7 @@ export function useVapi(book: IBook) {
 
       await getVapi().start(ASSISTANT_ID, {
         firstMessage,
-        variableValues: { title: book.title, author: book.author, bookId: book.$id, userId },
+        variableValues: { title: book.title, author: book.author, bookId: book.id, userId },
         voice: {
           provider: '11labs' as const,
           voiceId: getVoice(voice).id,
