@@ -48,6 +48,22 @@ async function processBookSearch(
 
   const searchResult = await searchBookSegments(bookIdStr, queryStr, 3);
 
+  console.log('search-book:', {
+    bookId: bookIdStr,
+    query: queryStr,
+    success: searchResult.success,
+    hits: searchResult.data?.length ?? 0,
+    error: 'error' in searchResult ? searchResult.error : undefined,
+  });
+
+  if (!searchResult.success) {
+    return { result: 'The book search is temporarily unavailable.' };
+  }
+
+  if (!searchResult.data?.length) {
+    return { result: 'No information found about this topic in the book.' };
+  }
+
   if (!searchResult.success || !searchResult.data?.length) {
     return { result: 'No information found about this topic in the book.' };
   }
