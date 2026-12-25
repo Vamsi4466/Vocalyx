@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { generateSlug } from "@/lib/utils";
+import { Prisma } from "@prisma/client";
 
 async function requireUserId() {
   const { userId } = await auth();
@@ -38,14 +39,44 @@ export const getBooks = async ({ title }: { title: string }) => {
   });
 };
 
-export const renameBook = async ({ bookId, newTitle, path }: { bookId: string; newTitle: string; path: string }) => {
+export const renameBook = async ({
+  bookId,
+  newTitle,
+  path,
+}: {
+  bookId: string;
+  newTitle: string;
+  path: string;
+}) => {
   const userId = await requireUserId();
-  await db.document.updateMany({
-    where: { id: bookId, userId },
-    data: { title: newTitle, slug: generateSlug(newTitle) },
-  });
-  revalidatePath(path);
+  const slug = generateSlug(newTitle);
+
+  if (!slug) {
+    return { success: false, error: "Title must contain valid characters." };
+  }
+
+  try {
+    await db.document.updateMany({
+      where: { id: bookId, userId },
+      data: { title: newTitle.trim(), slug },
+    });
+
+    revalidatePath(path);
+    return { success: true };
+  } catch (error) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2002"
+    ) {
+      return {
+        success: false,
+        error: "You already have a book with this title.",
+      };
+    }
+    throw error;
+  }
 };
+
 
 export const deleteBookWithRelations = async ({ bookId, path }: { bookId: string; path: string }) => {
   const userId = await requireUserId();

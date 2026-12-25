@@ -8,11 +8,11 @@ import { useDebounce } from "use-debounce";
 import { getBooks } from "@/lib/actions/book.actions"; // Updated getBooks with full-text search
 
 interface Book {
-  $id: string;
+  id: string;
   title: string;
   author: string;
   coverURL?: string;
-  $createdAt: string;
+  createdAt: string;
   slug: string;
 }
 
@@ -33,11 +33,11 @@ const Search = () => {
     const fetchBooks = async () => {
       const books = await getBooks({ title: debouncedQuery });
       const mappedBooks = books.map((book: any) => ({
-        $id: book.$id,
+        id: book.id,
         title: book.title,
         author: book.author,
         coverURL: book.coverURL,
-        $createdAt: book.$createdAt,
+        createdAt: book.createdAt,
         slug: book.slug,
       }));
       setResults(mappedBooks);
@@ -70,7 +70,7 @@ const Search = () => {
           {results.length > 0 ? (
             results.map((book) => (
               <li
-                key={book.$id}
+                key={book.id}
                 className="flex justify-between items-center gap-3 p-2 rounded-md hover:bg-gray-100 cursor-pointer"
                 onClick={() => handleClickBook(book)}
               >
@@ -90,7 +90,7 @@ const Search = () => {
                   </div>
                 </div>
                 <p className="text-xs text-gray-400">
-                  {new Date(book.$createdAt).toLocaleDateString()}
+                  {new Date(book.createdAt).toLocaleDateString()}
                 </p>
               </li>
             ))

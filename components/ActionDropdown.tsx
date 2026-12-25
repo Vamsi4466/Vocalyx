@@ -22,7 +22,7 @@ const actionItems: ActionItem[] = [
   { label: "Delete", value: "delete", icon: "/assets/icons/delete.svg" },
 ];
 
-const ActionDropdown = ({ book }: { book: BookCardProps & { bookId: string } }) => {
+const ActionDropdown = ({ book }: any) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [action, setAction] = useState<ActionItem | null>(null);
@@ -43,7 +43,7 @@ const ActionDropdown = ({ book }: { book: BookCardProps & { bookId: string } }) 
 
     try {
       if (action.value === "rename") {
-        await renameBook({ bookId: book.$id, newTitle: title, path });
+        await renameBook({ bookId: book.id, newTitle: title, path });
       } else if (action.value === "delete") {
         await deleteBookWithRelations({ bookId: book.$id, path });
       }

@@ -9,9 +9,16 @@ const nextConfig: NextConfig = {
     typescript: {
         ignoreBuildErrors: true,
     },
-    images: { remotePatterns: [
+    images: {
+         dangerouslyAllowLocalIP: true,
+         remotePatterns: [
             { protocol: 'https', hostname: 'covers.openlibrary.org' },
              { protocol: 'https', hostname: 'fra.cloud.appwrite.io' },
+             {
+                protocol: "https",
+                hostname: "oucpyrfjachvljjqeurf.supabase.co",
+                pathname: "/storage/v1/object/public/books/**",
+            },
         ]}
 };
 

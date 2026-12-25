@@ -8,18 +8,25 @@ import { convertFileSize } from "@/lib/utils";
 import FormattedDateTime from "./FormattedDateTime";
 import ActionDropdown from "./ActionDropdown";
 
-const BookCard = ({ book }: BookCardProps) => {
+const BookCard = ({ book }: any) => {
+
+  const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const BUCKET_NAME = "your-bucket-name"; // e.g., "covers" or "books"
+
+  const coverUrl = `${SUPABASE_URL}/storage/v1/object/public/books/${book.coverPath}`;
+
   return (
     <div className="relative w-36 md:w-40 group">
       {/* Book Cover */}
       <div className="overflow-hidden rounded-lg shadow-lg relative">
         <Link href={`/books/${book.slug}`} className="block">
-          {book.coverURL ? (
+          {book.coverPath ? (
           <Image
-            src={book.coverPath}
+            src={coverUrl}
             alt={book.title}
             width={160}
             height={220}
+            unoptimized
             className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
           />
           ) : (

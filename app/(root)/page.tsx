@@ -38,8 +38,8 @@ const page = async ({ searchParams }: { searchParams: Promise<{ query?: string }
         </div>
 
         <div className='library-books-grid'>
-          {books?.map((book: { $id: React.Key | null | undefined; title: string; author: string; coverURL: string; slug: string; $createdAt: string; fileSize: number }) => (
-            <BookCard key={book.$id} book={book} />
+          {books?.map((book: any) => (
+            <BookCard key={book.id} book={book} />
           ))}
         </div>
       </main>
